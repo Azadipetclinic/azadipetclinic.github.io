@@ -1,7 +1,8 @@
 # سایت کلینیک دامپزشکی آزادی
 
 سایت تک‌صفحه‌ای، فارسی و راست‌به‌چپ برای `azadipetclinic.ir`. فقط HTML و CSS و یک فایل کوچک جاوااسکریپت؛ بدون مرحلهٔ build.
-همین پوشه ریشهٔ مخزن و ریشهٔ انتشار است. روی GitHub Pages منتشر می‌شود: هر push به `main` ظرف یکی دو دقیقه روی `https://azadipetclinic.github.io` می‌نشیند.
+همین پوشه ریشهٔ مخزن و ریشهٔ انتشار است. روی GitHub Pages منتشر می‌شود: هر push به `main` ظرف یکی دو دقیقه روی `https://azadipetclinic.ir` می‌نشیند (`azadipetclinic.github.io` و `www` به آن ریدایرکت می‌شوند).
+فایل `CNAME` دامنه را به GitHub معرفی می‌کند؛ پاکش نکن.
 فایل `.nojekyll` یعنی GitHub فایل‌ها را همان‌طور که هست منتشر کند.
 
 > چرا نه Cloudflare Pages؟ آدرس‌های `*.pages.dev` از داخل ایران باز نمی‌شوند (آذر ۱۴۰۵، از ۸ نقطهٔ داخل ایران تست شد)؛ `github.io` باز می‌شود.
@@ -60,16 +61,15 @@ python3 -m http.server 4173
 
 بخش‌های «دامپزشکان» و «بلاگ» به‌صورت کامنت سر جای خودشان در `index.html` هستند.
 
-## قبل از انتشار
+## پیش‌نمایش لینک
 
-- دامنه `azadipetclinic.ir` است (با i)، خریداری‌شده از هاست‌ایران.
-- `og:url`، `og:image` و `twitter:image` فعلاً روی آدرس موقت `https://azadipetclinic.github.io` هستند تا پیش‌نمایش لینک (لوگو و عکس ورودی) همین حالا در تلگرام، واتس‌اپ و اینستاگرام دیده شود. وقتی دامنه وصل شد، به `https://azadipetclinic.ir` برگردان و عدد `?v=` را بالا ببر.
-- `canonical`، JSON-LD، `sitemap.xml` و `robots.txt` از اول روی `https://azadipetclinic.ir` هستند.
-- عکس اشتراک‌گذاری (`assets/img/og.jpg`، ۱۲۰۰×۶۳۰) از کنار هم گذاشتن `clinic-day.jpg` و `logo.jpg` ساخته شده.
+- همهٔ آدرس‌ها (`canonical`، `og:*`، `twitter:*`، JSON-LD، `sitemap.xml`، `robots.txt`) روی `https://azadipetclinic.ir` هستند.
+- عکس اشتراک‌گذاری (`assets/img/og.jpg`، ۱۲۰۰×۶۳۰) از کنار هم گذاشتن `clinic-day.jpg` و `logo.jpg` ساخته شده. اگر عوضش کردی، عدد `?v=` را در چهار جای `index.html` بالا ببر تا تلگرام و واتس‌اپ عکس تازه را بگیرند.
 
-## وصل‌کردن دامنه
+## دامنه و DNS
 
-۱. در DNS دامنه (پنل هاست‌ایران، یا Cloudflare با ابر خاکستری) این رکوردها را بگذار:
+دامنهٔ `azadipetclinic.ir` (با i) از هاست‌ایران خریده شده، ولی DNS آن روی Cloudflare (حساب کلینیک) است: Nameserverها `kenia.ns.cloudflare.com` و `miguel.ns.cloudflare.com`.
+همهٔ رکوردها **ابر خاکستری (DNS only)** هستند؛ یعنی ترافیک مستقیم به GitHub می‌رود و فیلترشدن Cloudflare در ایران روی سایت اثری ندارد. نارنجی‌شان نکن.
 
 | نوع | نام | مقدار |
 | --- | --- | --- |
@@ -79,9 +79,8 @@ python3 -m http.server 4173
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `azadipetclinic.github.io` |
 
-۲. **فقط وقتی رکوردها جواب دادند** (`dig +short azadipetclinic.ir` همان چهار IP را نشان داد)، فایل `CNAME` با محتوای `azadipetclinic.ir` بساز و push کن، یا در تنظیمات Pages مخزن دامنه را وارد کن. زودتر از آن، `github.io` به دامنه‌ای ریدایرکت می‌شود که هنوز کار نمی‌کند.
-۳. «Enforce HTTPS» را در تنظیمات Pages روشن کن (صدور گواهی چند دقیقه طول می‌کشد).
-۴. بند دوم «قبل از انتشار» را انجام بده.
+در تنظیمات Pages مخزن دامنه ثبت و «Enforce HTTPS» روشن است. گواهی HTTPS را GitHub خودش تمدید می‌کند.
+اگر روزی DNS جابه‌جا شد: اول رکوردها را در جای جدید بگذار و صبر کن جواب بدهند، بعد Nameserverها را عوض کن؛ وگرنه `github.io` به دامنه‌ای ریدایرکت می‌شود که باز نمی‌شود.
 
 ## مجوزها
 
