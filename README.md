@@ -59,7 +59,9 @@ python3 -m http.server 4173
 
 ## قبل از انتشار
 
-- آدرس‌های `canonical`، `og:url`، `og:image` و JSON-LD روی `https://azapetclinic.ir` تنظیم شده‌اند. تا دامنه وصل نشده، پیش‌نمایش لینک در تلگرام عکس لوگو را نشان نمی‌دهد.
+- `og:url`، `og:image` و `twitter:image` فعلاً روی آدرس موقت `https://azapetclinic.pages.dev` هستند تا پیش‌نمایش لینک (لوگو و عکس ورودی) همین حالا در تلگرام، واتس‌اپ و اینستاگرام دیده شود. وقتی دامنه وصل شد، به `https://azapetclinic.ir` برگردان و عدد `?v=` را بالا ببر.
+- `canonical` و JSON-LD از اول روی `https://azapetclinic.ir` هستند.
+- عکس اشتراک‌گذاری (`assets/img/og.jpg`، ۱۲۰۰×۶۳۰) از کنار هم گذاشتن `clinic-day.jpg` و `logo.jpg` ساخته شده.
 - فایل `CNAME` عمداً ساخته نشده؛ موقع وصل‌کردن دامنه اضافه شود.
 
 ## مجوزها
